@@ -1,0 +1,43 @@
+project:
+  name: yolo_herb_medicine_cls_hard_aloe
+  seed: 42
+
+data:
+  root: data_aug/IndianMedicinalPlant_hard
+  train: train
+  val: val
+  test: test
+  image_extensions:
+    - .jpg
+    - .jpeg
+    - .png
+    - .bmp
+
+model:
+  pretrained: runs/herb_cls/yolo_herb_yolov26_hq_320/weights/best.pt
+  output_dir: runs/herb_cls
+  run_name: yolo_herb_yolov26_hq_320_hard_aloe
+  best_weights: runs/herb_cls/yolo_herb_yolov26_hq_320_hard_aloe/weights/best.pt
+
+train:
+  epochs: 15
+  imgsz: 320
+  batch: 16
+  optimizer: AdamW
+  lr0: 0.0002
+  patience: 6
+  workers: 0
+  device: auto
+  amp: false
+  exist_ok: false
+
+predict:
+  topk: 5
+  imgsz: 320
+  conf_digits: 4
+  min_confidence: 0.70
+  min_margin: 0.15
+
+evaluate:
+  output_dir: outputs/evaluation_yolov26_hq_hard_aloe
+  normalize_confusion_matrix: true

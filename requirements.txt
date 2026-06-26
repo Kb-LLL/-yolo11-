@@ -1,0 +1,9 @@
+ultralytics>=8.3.0
+gradio>=4.0.0
+PyYAML>=6.0
+numpy>=1.23
+pandas>=1.5
+scikit-learn>=1.2
+matplotlib>=3.7
+opencv-python>=4.8
+pillow>=9.5

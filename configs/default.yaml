@@ -1,0 +1,86 @@
+project:
+  name: yolo_herb_medicine_cls
+  seed: 42
+
+data:
+  root: data/IndianMedicinalPlant
+  train: train
+  val: val
+  test: test
+  image_extensions:
+    - .jpg
+    - .jpeg
+    - .png
+    - .bmp
+
+model:
+  pretrained: yolo11n-cls.yaml
+  output_dir: runs/herb_cls
+  run_name: yolo_herb_yolov26_hq_320_hard_aloe
+  best_weights: runs/herb_cls/yolo_herb_yolov26_hq_320_hard_aloe/weights/best.pt
+
+train:
+  epochs: 30
+  imgsz: 224
+  batch: 32
+  optimizer: AdamW
+  lr0: 0.001
+  patience: 8
+  workers: 0
+  device: auto
+  amp: false
+  exist_ok: false
+
+predict:
+  topk: 5
+  imgsz: 320
+  conf_digits: 4
+  min_confidence: 0.70
+  min_margin: 0.15
+
+evaluate:
+  output_dir: outputs/evaluation_yolov26_hq_hard_aloe
+  normalize_confusion_matrix: true
+
+labels:
+  zh:
+    Aloevera: 芦荟
+    Amla: 余甘子
+    Amruta_Balli: 心叶青牛胆
+    Arali: 夹竹桃
+    Ashoka: 无忧花
+    Ashwagandha: 南非醉茄
+    Avacado: 牛油果
+    Bamboo: 竹子
+    Basale: 落葵
+    Betel: 蒌叶
+    Betel_Nut: 槟榔
+    Brahmi: 假马齿苋
+    Castor: 蓖麻
+    Curry_Leaf: 咖喱叶
+    Doddapatre: 到手香
+    Ekka: 牛角瓜
+    Ganike: 龙葵
+    Gauva: 番石榴
+    Geranium: 天竺葵
+    Henna: 指甲花
+    Hibiscus: 扶桑花
+    Honge: 水黄皮
+    Insulin: 胰岛素草
+    Jasmine: 茉莉
+    Lemon: 柠檬
+    Lemon_grass: 香茅
+    Mango: 芒果
+    Mint: 薄荷
+    Nagadali: 纳加达利
+    Neem: 印楝
+    Nithyapushpa: 长春花
+    Nooni: 诺丽
+    Pappaya: 番木瓜
+    Pepper: 胡椒
+    Pomegranate: 石榴
+    Raktachandini: 红檀香
+    Rose: 玫瑰
+    Sapota: 人心果
+    Tulasi: 圣罗勒
+    Wood_sorel: 酢浆草
